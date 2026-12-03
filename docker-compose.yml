@@ -1,0 +1,24 @@
+services:
+  cenario-a:
+    build: .
+    container_name: login-a
+    ports:
+      - "5001:5000"
+    environment:
+      PROTECTED: "false"
+      FLASK_SECRET: "${FLASK_SECRET}"
+      HMAC_KEY: "${HMAC_KEY}"
+      LOGIN_USER: "admin"
+      LOGIN_PASSWORD: "admin123"
+
+  cenario-b:
+    build: .
+    container_name: login-b
+    ports:
+      - "5002:5000"
+    environment:
+      PROTECTED: "true"
+      FLASK_SECRET: "${FLASK_SECRET}"
+      HMAC_KEY: "${HMAC_KEY}"
+      LOGIN_USER: "admin"
+      LOGIN_PASSWORD: "admin123"
